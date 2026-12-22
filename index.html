@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" id="themeColor" content="#0a0a0b" />
+    <meta
+      name="description"
+      content="Haider Ali — Frontend Developer from Faisalabad, Pakistan. HTML, CSS, JavaScript, React, Bootstrap and Tailwind CSS. Aspiring full-stack developer."
+    />
+    <link rel="icon" href="data:," />
+    <title>Haider Ali — Frontend Developer</title>
+    <script>
+      /* Restore the saved theme before the page paints, so a refresh
+         keeps the chosen mode with no flash of the other one.
+         The in-app browser can clear or block web storage on
+         refresh, so the mode is kept in several places and read
+         back from whichever one survived: window.name (kept by
+         the frame across a refresh), session storage, local
+         storage, then a cookie. */
+      (function () {
+        const storageKey = "haider-portfolio-theme-v2";
+
+        function readSavedTheme() {
+          try {
+            const nameMatch = new RegExp(
+              "(?:^|;)" + storageKey + "=(light|dark)(?:;|$)"
+            ).exec(window.name || "");
+
+            if (nameMatch) {
+              return nameMatch[1];
+            }
+          } catch (error) {
+            /* Frame name unavailable: try the next place. */
+          }
+
+          try {
+            const sessionTheme =
+              window.sessionStorage.getItem(storageKey);
+
+            if (sessionTheme === "light" || sessionTheme === "dark") {
+              return sessionTheme;
+            }
+          } catch (error) {
+            /* Session storage blocked: try the next place. */
+          }
+
+          try {
+            const localTheme = window.localStorage.getItem(storageKey);
+
+            if (localTheme === "light" || localTheme === "dark") {
+              return localTheme;
+            }
+          } catch (error) {
+            /* Local storage blocked: try the next place. */
+          }
+
+          try {
+            const cookieMatch = new RegExp(
+              "(?:^|; )" + storageKey + "=(light|dark)(?:;|$)"
+            ).exec(document.cookie || "");
+
+            if (cookieMatch) {
+              return cookieMatch[1];
+            }
+          } catch (error) {
+            /* Cookies blocked: fall through to the default. */
+          }
+
+          return null;
+        }
+
+        const savedTheme = readSavedTheme();
+        const theme = savedTheme === "light" ? "light" : "dark";
+
+        document.documentElement.dataset.theme = theme;
+
+        const themeColor = document.getElementById("themeColor");
+
+        if (themeColor) {
+          themeColor.setAttribute(
+            "content",
+            theme === "light" ? "#ffffff" : "#0a0a0b"
+          );
+        }
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Manrope:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+    <noscript>
+      <style>
+        .loader {
+          display: none;
+        }
+
+        .reveal,
+        .fade-item,
+        .work-card {
+          opacity: 1;
+          transform: none;
+        }
+
+        .line-mask > span {
+          transform: none;
+        }
+
+        .portrait-frame {
+          clip-path: none;
+        }
+      </style>
+    </noscript>
+  </body>
+</html>

@@ -1,0 +1,96 @@
+/* Dark / light toggle: pill track, gold knob slides across,
+   moon icon in dark mode, sun icon in light mode. */
+.theme-toggle {
+  position: relative;
+  width: 58px;
+  height: 32px;
+  flex: none;
+  margin-left: 8px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--panel);
+  cursor: pointer;
+  transition:
+    border-color 0.3s,
+    background-color 0.3s,
+    transform 0.18s var(--ease);
+}
+
+.theme-toggle:hover {
+  border-color: var(--gold);
+}
+
+.theme-toggle:active {
+  transform: scale(1.06);
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.toggle-knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--gold);
+  color: var(--on-gold);
+  display: grid;
+  place-items: center;
+  transform: translateX(26px);
+  transition:
+    transform 0.45s var(--ease),
+    background-color 0.3s,
+    color 0.3s;
+}
+
+html[data-theme="light"] .toggle-knob {
+  transform: translateX(0);
+}
+
+.toggle-knob svg {
+  grid-area: 1 / 1;
+  width: 15px;
+  height: 15px;
+  transition:
+    opacity 0.3s,
+    transform 0.45s var(--ease);
+}
+
+.toggle-knob .icon-sun {
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.6);
+}
+
+.toggle-knob .icon-moon {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+
+html[data-theme="light"] .toggle-knob .icon-sun {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+
+html[data-theme="light"] .toggle-knob .icon-moon {
+  opacity: 0;
+  transform: rotate(90deg) scale(0.6);
+}
+
+@media (max-width: 640px) {
+  .nav-links a:not(.nav-cta) {
+    display: none;
+  }
+
+  .nav {
+    gap: 10px;
+  }
+
+  .theme-toggle {
+    margin-left: 2px;
+  }
+}

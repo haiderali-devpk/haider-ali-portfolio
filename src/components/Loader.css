@@ -1,0 +1,39 @@
+/* ---------- Preloader ---------- */
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: var(--bg);
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  transition: transform 0.9s var(--ease);
+}
+
+.loader.done {
+  transform: translateY(-100%);
+}
+
+.loader-name {
+  font-family: "Sora", sans-serif;
+  font-weight: 800;
+  font-size: clamp(28px, 6vw, 54px);
+  letter-spacing: 0.14em;
+  overflow: hidden;
+}
+
+.loader-name span {
+  display: inline-block;
+  transform: translateY(110%);
+  animation: loaderUp 0.8s var(--ease) forwards;
+}
+
+.loader-name .dot {
+  color: var(--gold);
+}
+
+@keyframes loaderUp {
+  to {
+    transform: translateY(0);
+  }
+}

@@ -1,0 +1,50 @@
+/* Typing animation: every character is wrapped in a span that
+   stays visibility:hidden until its turn, so the full text
+   reserves its final space from the start and the layout
+   never shifts while typing. The cursor is drawn with
+   ::after on the latest character, absolutely positioned so
+   it takes no layout space either. */
+.typing-char {
+  visibility: hidden;
+}
+
+.typing-char.shown {
+  visibility: visible;
+}
+
+.typing-char.current {
+  position: relative;
+}
+
+.typing-char.current::after {
+  content: "";
+  position: absolute;
+  right: -4px;
+  top: 0.1em;
+  width: 2px;
+  height: 0.92em;
+  background: var(--gold);
+  animation: typingBlink 0.7s steps(1) infinite;
+}
+
+@keyframes typingBlink {
+  0%,
+  55% {
+    opacity: 1;
+  }
+  56%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Full card text for screen readers while the visible
+   characters are aria-hidden during typing. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

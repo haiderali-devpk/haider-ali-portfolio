@@ -1,0 +1,58 @@
+/* ---------- Skills / What I do rows ---------- */
+.rows {
+  border-top: 1px solid var(--line);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 70px 1fr auto;
+  align-items: center;
+  gap: 20px;
+  padding-block: 26px;
+  border-bottom: 1px solid var(--line);
+  position: relative;
+  transition: padding-left 0.45s var(--ease);
+}
+
+.row:hover {
+  padding-left: 16px;
+}
+
+.row-num {
+  font-family: "Sora", sans-serif;
+  color: var(--gold);
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.row h3 {
+  font-size: clamp(22px, 3.4vw, 36px);
+  font-weight: 700;
+}
+
+.row p {
+  color: var(--muted);
+  font-size: 15px;
+  margin-top: 5px;
+  max-width: 560px;
+}
+
+.row-chips {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  max-width: 320px;
+}
+
+@media (max-width: 760px) {
+  .row {
+    grid-template-columns: 44px 1fr;
+  }
+
+  .row-chips {
+    grid-column: 2;
+    justify-content: flex-start;
+    max-width: none;
+  }
+}

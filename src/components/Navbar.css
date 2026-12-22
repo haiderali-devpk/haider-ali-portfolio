@@ -1,0 +1,80 @@
+/* ---------- Header ---------- */
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  transition: background 0.4s, border-color 0.4s, backdrop-filter 0.4s;
+  border-bottom: 1px solid transparent;
+}
+
+header.scrolled {
+  background: var(--header-bg);
+  backdrop-filter: blur(14px);
+  border-bottom-color: var(--line);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 16px;
+}
+
+.logo {
+  font-family: "Sora", sans-serif;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  font-size: 15px;
+  text-decoration: none;
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.logo sup {
+  color: var(--gold);
+  font-size: 10px;
+  margin-left: 2px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.nav-links a {
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+  padding: 9px 14px;
+  border-radius: 999px;
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+  transition: color 0.3s, background 0.3s;
+}
+
+.nav-links a:hover {
+  color: var(--text);
+  background: var(--hover-bg);
+}
+
+.nav-cta {
+  color: var(--bg) !important;
+  background: var(--text);
+}
+
+.nav-cta:hover {
+  background: var(--gold-bright) !important;
+  color: var(--on-gold) !important;
+}
+
+.nav-cta:active,
+.btn:active {
+  transform: scale(1.05);
+}
